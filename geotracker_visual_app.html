@@ -1,0 +1,663 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#0d1117;
+  --card:#161b27;
+  --card2:#1e2535;
+  --purple:#7c6ef7;
+  --teal:#00c896;
+  --red:#ff5a5f;
+  --yellow:#ffb830;
+  --text:#e6edf3;
+  --muted:#8b97a8;
+  --border:rgba(124,110,247,0.2);
+}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+.phone{
+  width:100%;
+  max-width:390px;
+  min-height:100vh;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+
+/* STATUS BAR */
+.sbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 18px 6px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* HEADER */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:4px 18px 14px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand-icon{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--purple),var(--teal));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+
+.brand-name{font-size:20px;font-weight:800;color:var(--text);}
+.brand-sub{font-size:10px;color:var(--purple);letter-spacing:2px;display:block;font-weight:600;}
+
+.icon-btn{
+  width:38px;height:38px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;cursor:pointer;
+  position:relative;
+}
+
+.red-dot{
+  width:9px;height:9px;
+  background:var(--red);
+  border-radius:50%;
+  position:absolute;top:7px;right:7px;
+  border:2px solid var(--bg);
+}
+
+/* MAP */
+.map-wrap{
+  margin:0 16px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  height:200px;
+  border:1px solid var(--border);
+}
+
+.map-inner{
+  width:100%;height:100%;
+  position:relative;
+  background:#111827;
+}
+
+.map-badge{
+  position:absolute;top:10px;right:10px;
+  background:rgba(13,17,23,0.85);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 12px;
+  font-size:11px;
+  color:var(--teal);
+  font-weight:700;
+  display:flex;align-items:center;gap:6px;
+  letter-spacing:1px;
+}
+
+.livepulse{
+  width:7px;height:7px;
+  background:var(--teal);
+  border-radius:50%;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.7);}}
+@keyframes ring{0%{r:14;opacity:0.5;}100%{r:34;opacity:0;}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shimmer{0%{opacity:1;}50%{opacity:0.5;}100%{opacity:1;}}
+
+/* STATS ROW */
+.stats-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin:12px 16px 0;
+}
+
+.stat-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 10px;
+  text-align:center;
+}
+
+.stat-icon{font-size:20px;margin-bottom:4px;}
+.stat-val{font-size:16px;font-weight:800;color:var(--text);}
+.stat-val.green{color:var(--teal);}
+.stat-val.purple{color:var(--purple);}
+.stat-lbl{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;letter-spacing:0.5px;}
+
+/* MAIN BUTTON */
+.big-btn{
+  margin:14px 16px 0;
+  background:linear-gradient(135deg,var(--purple),#9b8eff);
+  border:none;border-radius:16px;
+  padding:16px;
+  color:white;font-size:16px;font-weight:800;
+  font-family:'Nunito',sans-serif;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:calc(100% - 32px);
+  transition:transform 0.1s,opacity 0.2s;
+  letter-spacing:0.3px;
+}
+.big-btn:active{transform:scale(0.97);opacity:0.9;}
+.big-btn.stop{background:linear-gradient(135deg,var(--red),#ff8a8d);}
+.big-btn.loading{opacity:0.7;}
+
+/* COORDS */
+.coords-box{
+  margin:12px 16px 0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.coord-cell{}
+.coord-lbl{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.coord-num{font-size:14px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums;}
+.coord-num.gray{color:var(--text);}
+
+.acc-bar-wrap{height:4px;background:var(--card2);border-radius:2px;margin-top:6px;overflow:hidden;}
+.acc-bar-fill{height:100%;background:linear-gradient(to right,var(--purple),var(--teal));border-radius:2px;transition:width 0.8s ease;}
+
+/* DB PANEL */
+.db-panel{
+  margin:12px 16px 0;
+  background:var(--card);
+  border:1px solid rgba(0,200,150,0.25);
+  border-radius:16px;
+  padding:12px;
+}
+
+.db-header{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.db-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 1.4s infinite;}
+.db-title{font-size:12px;font-weight:700;color:var(--teal);flex:1;letter-spacing:0.5px;}
+.db-badge{font-size:11px;background:rgba(0,200,150,0.12);color:var(--teal);padding:3px 8px;border-radius:20px;font-weight:700;border:1px solid rgba(0,200,150,0.25);}
+
+.db-cols{
+  display:grid;
+  grid-template-columns:30px 1fr 1fr 55px;
+  gap:4px;
+  font-size:10px;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+  padding:0 4px 6px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.db-rows{display:flex;flex-direction:column;gap:0;}
+
+.db-row{
+  display:grid;
+  grid-template-columns:30px 1fr 1fr 55px;
+  gap:4px;
+  font-size:11px;
+  padding:7px 4px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  font-weight:600;
+  animation:fadeSlide 0.3s ease;
+}
+.db-row:last-child{border-bottom:none;}
+.db-id{color:var(--muted);}
+.db-lat,.db-lng{color:var(--teal);}
+.db-time{color:var(--muted);font-size:10px;}
+
+/* HISTORY */
+.section-lbl{
+  font-size:12px;font-weight:800;
+  color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;
+  padding:14px 16px 6px;
+}
+
+.hist-list{padding:0 16px;display:flex;flex-direction:column;gap:6px;}
+
+.hist-item{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:12px;
+  padding:10px 12px;
+  display:flex;align-items:center;gap:10px;
+  animation:fadeSlide 0.35s ease;
+}
+.hist-dot{
+  width:32px;height:32px;flex-shrink:0;
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;
+}
+.hist-dot.first{background:rgba(124,110,247,0.2);}
+.hist-dot.other{background:rgba(0,200,150,0.1);}
+
+.hist-info{flex:1;}
+.hist-coord{font-size:12px;font-weight:700;color:var(--text);}
+.hist-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.chip{
+  font-size:10px;font-weight:700;
+  padding:3px 9px;border-radius:20px;
+  flex-shrink:0;
+}
+.chip.synced{background:rgba(0,200,150,0.12);color:var(--teal);border:1px solid rgba(0,200,150,0.25);}
+.chip.pending{background:rgba(255,184,48,0.12);color:var(--yellow);border:1px solid rgba(255,184,48,0.25);}
+
+.empty-msg{
+  text-align:center;color:var(--muted);font-size:13px;
+  padding:24px 20px;font-weight:600;
+  line-height:1.6;
+}
+
+/* BOTTOM NAV */
+.nav{
+  margin-top:auto;
+  display:flex;
+  padding:12px 16px 18px;
+  gap:6px;
+  background:rgba(13,17,23,0.95);
+  border-top:1px solid var(--border);
+  position:sticky;bottom:0;
+}
+
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 4px;border-radius:10px;cursor:pointer;
+  font-size:10px;font-weight:700;letter-spacing:0.3px;
+  background:none;border:none;font-family:'Nunito',sans-serif;
+  color:var(--muted);transition:all 0.2s;
+}
+.nav-item.active{background:rgba(124,110,247,0.15);color:var(--purple);}
+.nav-icon{font-size:20px;}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:90px;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 18px;
+  font-size:13px;font-weight:700;
+  color:var(--teal);
+  transition:transform 0.3s ease;
+  white-space:nowrap;z-index:999;
+  max-width:88vw;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.err{color:var(--red);}
+</style>
+
+<div class="phone">
+
+  <!-- STATUS BAR -->
+  <div class="sbar">
+    <span id="clock">09:41</span>
+    <span>📶 🔋 86%</span>
+  </div>
+
+  <!-- HEADER -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">📍</div>
+      <div>
+        <div class="brand-name">GeoTracker</div>
+        <span class="brand-sub">CON SUPABASE</span>
+      </div>
+    </div>
+    <div class="icon-btn">
+      🔔
+      <div class="red-dot" id="notif" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- MAPA SVG -->
+  <div class="map-wrap">
+    <div class="map-inner">
+      <svg width="100%" height="200" viewBox="0 0 390 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="mg" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#1a2035"/>
+            <stop offset="100%" stop-color="#0d1117"/>
+          </radialGradient>
+        </defs>
+        <rect width="390" height="200" fill="url(#mg)"/>
+        <!-- Grid -->
+        <g stroke="rgba(124,110,247,0.07)" stroke-width="0.5">
+          <line x1="0" y1="50" x2="390" y2="50"/>
+          <line x1="0" y1="100" x2="390" y2="100"/>
+          <line x1="0" y1="150" x2="390" y2="150"/>
+          <line x1="78" y1="0" x2="78" y2="200"/>
+          <line x1="156" y1="0" x2="156" y2="200"/>
+          <line x1="234" y1="0" x2="234" y2="200"/>
+          <line x1="312" y1="0" x2="312" y2="200"/>
+        </g>
+        <!-- Calles -->
+        <g stroke="rgba(255,255,255,0.07)" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M0,100 Q100,75 200,100 T390,100"/>
+          <path d="M195,0 Q205,100 195,200"/>
+          <path d="M0,55 Q130,48 200,60 T390,70"/>
+          <path d="M60,0 Q75,100 55,200"/>
+          <path d="M320,0 Q315,100 330,200"/>
+        </g>
+        <!-- Edificios -->
+        <g fill="rgba(124,110,247,0.06)" stroke="rgba(124,110,247,0.12)" stroke-width="0.5">
+          <rect x="85" y="18" width="55" height="30" rx="3"/>
+          <rect x="165" y="35" width="32" height="22" rx="3"/>
+          <rect x="250" y="12" width="50" height="35" rx="3"/>
+          <rect x="85" y="120" width="48" height="32" rx="3"/>
+          <rect x="270" y="115" width="50" height="28" rx="3"/>
+          <rect x="160" y="130" width="42" height="45" rx="3"/>
+        </g>
+        <!-- Ruta -->
+        <polyline id="trail" points="90,155 125,135 165,122 200,100"
+          stroke="rgba(124,110,247,0.55)" stroke-width="2.5" fill="none"
+          stroke-dasharray="5,3" stroke-linecap="round"/>
+        <!-- Puntos cercanos -->
+        <circle cx="145" cy="72" r="5" fill="rgba(0,200,150,0.55)"/>
+        <circle cx="275" cy="142" r="5" fill="rgba(0,200,150,0.55)"/>
+        <circle cx="318" cy="60" r="4" fill="rgba(255,90,95,0.5)"/>
+        <!-- PIN usuario -->
+        <g id="pin" transform="translate(200,100)">
+          <circle id="ring" r="14" fill="rgba(124,110,247,0.2)">
+            <animate attributeName="r" values="14;32;14" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.5;0;0.5" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle r="11" fill="rgba(124,110,247,0.25)"/>
+          <circle r="7" fill="#7c6ef7"/>
+          <circle r="3" fill="white"/>
+        </g>
+      </svg>
+    </div>
+    <div class="map-badge">
+      <div class="livepulse"></div>
+      GPS ACTIVO
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">📍</div>
+      <div class="stat-val green" id="stat-pts">0</div>
+      <div class="stat-lbl">Puntos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-val" id="stat-acc">--</div>
+      <div class="stat-lbl">Precisión</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🗄️</div>
+      <div class="stat-val purple" id="stat-db">0</div>
+      <div class="stat-lbl">En DB</div>
+    </div>
+  </div>
+
+  <!-- BOTÓN PRINCIPAL -->
+  <button class="big-btn" id="mainbtn" onclick="handleBtn()">
+    <span>📡</span> Obtener ubicación GPS
+  </button>
+
+  <!-- COORDENADAS -->
+  <div class="coords-box">
+    <div class="coord-cell">
+      <div class="coord-lbl">Latitud</div>
+      <div class="coord-num" id="lat">—</div>
+    </div>
+    <div class="coord-cell">
+      <div class="coord-lbl">Longitud</div>
+      <div class="coord-num" id="lng">—</div>
+    </div>
+    <div class="coord-cell">
+      <div class="coord-lbl">Precisión</div>
+      <div class="coord-num gray" id="acc">Sin señal</div>
+      <div class="acc-bar-wrap"><div class="acc-bar-fill" id="accbar" style="width:0%"></div></div>
+    </div>
+    <div class="coord-cell">
+      <div class="coord-lbl">Estado DB</div>
+      <div class="coord-num gray" id="dbstate">Esperando</div>
+    </div>
+  </div>
+
+  <!-- TABLA SUPABASE -->
+  <div class="db-panel">
+    <div class="db-header">
+      <div class="db-dot"></div>
+      <span class="db-title">Supabase → tabla: ubicaciones</span>
+      <span class="db-badge" id="dbcount">0 filas</span>
+    </div>
+    <div class="db-cols">
+      <span>#</span><span>Latitud</span><span>Longitud</span><span>Hora</span>
+    </div>
+    <div class="db-rows" id="dbrows">
+      <div style="text-align:center;padding:14px;color:var(--muted);font-size:12px;font-weight:600;">
+        Sin registros aún
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div class="section-lbl">Historial de ubicaciones</div>
+  <div class="hist-list" id="histlist">
+    <div class="empty-msg">Presiona el botón de arriba<br>para registrar tu primera ubicación 📍</div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nav-item active" onclick="navClick(this)">
+      <span class="nav-icon">🗺️</span>Mapa
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <span class="nav-icon">📊</span>Estadísticas
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <span class="nav-icon">🗄️</span>Base datos
+    </button>
+    <button class="nav-item" onclick="navClick(this)">
+      <span class="nav-icon">⚙️</span>Ajustes
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let records = [];
+let recId = 1;
+let running = false;
+let watchId = null;
+let demoTimer = null;
+
+function updateClock(){
+  const n = new Date();
+  document.getElementById('clock').textContent =
+    String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+}
+updateClock();
+setInterval(updateClock,15000);
+
+function toast(msg, err=false){
+  const t = document.getElementById('toast');
+  t.textContent = (err ? '⚠️ ' : '✅ ') + msg;
+  t.className = 'toast show' + (err?' err':'');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(()=>{ t.className='toast'; }, 3000);
+}
+
+function handleBtn(){
+  if(!running) startGPS();
+  else stopGPS();
+}
+
+function startGPS(){
+  const btn = document.getElementById('mainbtn');
+  btn.innerHTML = '<span>⏳</span> Solicitando GPS...';
+  btn.classList.add('loading');
+
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        activate(btn);
+        addPoint(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, false);
+        watchId = navigator.geolocation.watchPosition(
+          p => addPoint(p.coords.latitude, p.coords.longitude, p.coords.accuracy, false),
+          () => {},
+          {enableHighAccuracy:true, maximumAge:0, timeout:10000}
+        );
+      },
+      () => { activate(btn); startDemo(); }
+    );
+  } else {
+    activate(btn);
+    startDemo();
+  }
+}
+
+function activate(btn){
+  running = true;
+  btn.innerHTML = '<span>⛔</span> Detener seguimiento';
+  btn.classList.remove('loading');
+  btn.classList.add('stop');
+  document.getElementById('notif').style.display = 'block';
+}
+
+function stopGPS(){
+  running = false;
+  if(watchId){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  if(demoTimer){ clearInterval(demoTimer); demoTimer=null; }
+  const btn = document.getElementById('mainbtn');
+  btn.innerHTML = '<span>📡</span> Obtener ubicación GPS';
+  btn.classList.remove('stop','loading');
+  toast('Seguimiento detenido');
+}
+
+function startDemo(){
+  toast('Modo demo — Puerto Vallarta, MX');
+  const baseLat = 20.6534, baseLng = -105.2253;
+  let i = 0;
+  function tick(){
+    if(!running) return;
+    const lat = baseLat + (Math.random()-0.5)*0.003;
+    const lng = baseLng + (Math.random()-0.5)*0.003;
+    const acc = 4 + Math.random()*14;
+    addPoint(lat, lng, acc, true);
+    i++;
+    if(i < 10) demoTimer = setTimeout(tick, 2500);
+  }
+  setTimeout(tick, 600);
+}
+
+function addPoint(lat, lng, acc, demo){
+  const id = recId++;
+  const now = new Date();
+  const t = String(now.getHours()).padStart(2,'0')+':'+
+            String(now.getMinutes()).padStart(2,'0')+':'+
+            String(now.getSeconds()).padStart(2,'0');
+  const d = now.toLocaleDateString('es-MX',{day:'2-digit',month:'short'});
+
+  records.unshift({id, lat, lng, acc, t, d});
+  if(records.length > 8) records.pop();
+
+  document.getElementById('lat').textContent = lat.toFixed(6);
+  document.getElementById('lng').textContent = lng.toFixed(6);
+  document.getElementById('acc').textContent = '±' + Math.round(acc) + ' m';
+  document.getElementById('dbstate').textContent = '✅ Guardado';
+  document.getElementById('stat-pts').textContent = records.length;
+  document.getElementById('stat-acc').textContent = '±'+Math.round(acc)+'m';
+  document.getElementById('stat-db').textContent = records.length;
+  document.getElementById('dbcount').textContent = records.length + ' filas';
+
+  const barW = Math.max(15, 100 - Math.min(acc*2, 85));
+  document.getElementById('accbar').style.width = barW + '%';
+
+  movePinRandom();
+  renderDB();
+  renderHist();
+  if(demo) toast('📍 Punto guardado en Supabase');
+}
+
+function movePinRandom(){
+  const pin = document.getElementById('pin');
+  const x = 110 + Math.random()*180;
+  const y = 50 + Math.random()*110;
+  pin.setAttribute('transform',`translate(${x},${y})`);
+  const trail = document.getElementById('trail');
+  const pts = trail.getAttribute('points').split(' ');
+  pts.shift();
+  pts.push(`${x},${y}`);
+  trail.setAttribute('points', pts.join(' '));
+}
+
+function renderDB(){
+  const el = document.getElementById('dbrows');
+  if(!records.length){ el.innerHTML='<div style="text-align:center;padding:14px;color:var(--muted);font-size:12px;">Sin registros</div>'; return; }
+  el.innerHTML = records.slice(0,5).map(r=>`
+    <div class="db-row">
+      <span class="db-id">#${r.id}</span>
+      <span class="db-lat">${r.lat.toFixed(4)}</span>
+      <span class="db-lng">${r.lng.toFixed(4)}</span>
+      <span class="db-time">${r.t}</span>
+    </div>
+  `).join('');
+}
+
+function renderHist(){
+  const el = document.getElementById('histlist');
+  if(!records.length){ el.innerHTML='<div class="empty-msg">Sin puntos aún</div>'; return; }
+  el.innerHTML = records.map((r,i)=>`
+    <div class="hist-item">
+      <div class="hist-dot ${i===0?'first':'other'}">${i===0?'📍':'🔵'}</div>
+      <div class="hist-info">
+        <div class="hist-coord">${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}</div>
+        <div class="hist-meta">${r.d} ${r.t} · ±${Math.round(r.acc)} m</div>
+      </div>
+      <span class="chip synced">✓ sync</span>
+    </div>
+  `).join('');
+}
+
+function navClick(btn){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const lbl = btn.textContent.trim().toLowerCase();
+  if(lbl.includes('base')) toast('Conectado a supabase.co · ubicaciones');
+  else if(lbl.includes('stad')) toast(records.length + ' registros · ' + (running?'activo':'detenido'));
+  else if(lbl.includes('ajus')) toast('URL del proyecto configurada');
+}
+</script>
